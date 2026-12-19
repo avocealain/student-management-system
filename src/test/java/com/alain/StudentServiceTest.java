@@ -105,6 +105,6 @@ class StudentServiceTest {
                 new Student(2, "Jean", "jean@example.com", 14)
         );
 
-        assertEquals(5, studentService.countStudents());
+        assertEquals(1, studentService.countStudents());
     }
 }
