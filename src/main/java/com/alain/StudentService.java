@@ -62,4 +62,10 @@ public class StudentService {
 
         return total / students.size();
     }
+
+
+    // Compter le nombre total d'étudiants
+    public int countStudents() {
+    return students.size();
+    }
 }

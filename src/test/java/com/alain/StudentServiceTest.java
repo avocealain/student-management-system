@@ -14,6 +14,7 @@ class StudentServiceTest {
         studentService = new StudentService();
     }
 
+    
     @Test
     void shouldAddStudentSuccessfully() {
         Student student = new Student(
@@ -25,6 +26,7 @@ class StudentServiceTest {
         assertEquals(1, studentService.getAllStudents().size());
     }
 
+   
     @Test
     void shouldFindStudentById() {
         Student student = new Student(
@@ -39,6 +41,7 @@ class StudentServiceTest {
         assertEquals("Alain Gounou", found.getFullName());
     }
 
+    
     @Test
     void shouldRejectDuplicateStudentId() {
         studentService.addStudent(
@@ -52,6 +55,7 @@ class StudentServiceTest {
         );
     }
 
+   
     @Test
     void shouldRejectInvalidAverage() {
         Student student = new Student(
@@ -63,6 +67,7 @@ class StudentServiceTest {
         );
     }
 
+    
     @Test
     void shouldRemoveStudentSuccessfully() {
         studentService.addStudent(
@@ -75,6 +80,7 @@ class StudentServiceTest {
         assertEquals(0, studentService.getAllStudents().size());
     }
 
+    
     @Test
     void shouldCalculateClassAverage() {
         studentService.addStudent(
@@ -86,5 +92,19 @@ class StudentServiceTest {
         );
 
         assertEquals(15.0, studentService.calculateClassAverage(), 0.001);
+    }
+
+        
+        @Test
+        void shouldCountStudentsCorrectly() {
+        studentService.addStudent(
+                new Student(1, "Alain", "alain@example.com", 16)
+        );
+
+        studentService.addStudent(
+                new Student(2, "Jean", "jean@example.com", 14)
+        );
+
+        assertEquals(2, studentService.countStudents());
     }
 }
