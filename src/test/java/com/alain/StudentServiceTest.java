@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.List;
+
 class StudentServiceTest {
 
     private StudentService studentService;
@@ -107,4 +109,48 @@ class StudentServiceTest {
 
         assertEquals(2, studentService.countStudents());
     }
+
+        @Test
+        void shouldFindStudentByPartialName() {
+        studentService.addStudent(
+                new Student(1, "Alain Gounou", "alain@example.com", 16.5)
+        );
+
+        List<Student> results = studentService.searchByName("alain");
+
+        assertEquals(1, results.size());
+        assertEquals("Alain Gounou", results.get(0).getFullName());
+        }
+
+        @Test
+        void shouldIgnoreCaseWhenSearching() {
+        studentService.addStudent(
+                new Student(1, "Alain Gounou", "alain@example.com", 16.5)
+        );
+
+        List<Student> results = studentService.searchByName("GOUNOU");
+
+        assertEquals(1, results.size());
+        }
+
+        @Test
+        void shouldReturnEmptyListWhenStudentDoesNotExist() {
+        List<Student> results = studentService.searchByName("Sophie");
+
+        assertTrue(results.isEmpty());
+        }
+
+        @Test
+        void shouldReturnEmptyListForNullQuery() {
+        List<Student> results = studentService.searchByName(null);
+
+        assertTrue(results.isEmpty());
+        }
+
+        @Test
+        void shouldReturnEmptyListForBlankQuery() {
+        List<Student> results = studentService.searchByName("   ");
+
+        assertTrue(results.isEmpty());
+        }
 }

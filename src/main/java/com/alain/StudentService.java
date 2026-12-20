@@ -3,6 +3,7 @@ package com.alain;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class StudentService {
 
     private List<Student> students = new ArrayList<>();
@@ -36,6 +37,26 @@ public class StudentService {
 
         return null;
     }
+
+    //Recherche avancée d'étudiants par nom ou prénom
+
+    public List<Student> searchByName(String query) {
+
+        if (query == null || query.isBlank()) {
+        return List.of();
+        }
+
+        String searchTerm = query.trim().toLowerCase();
+
+        return students.stream()
+            .filter(student ->
+                student.getFullName()
+                    .toLowerCase()
+                    .contains(searchTerm)
+            )
+            .toList();
+    }
+
 
     // Afficher tous les étudiants
     public List<Student> getAllStudents() {
