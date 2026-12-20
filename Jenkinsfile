@@ -56,9 +56,9 @@ pipeline {
         }
 
         stage('Main Branch Validation') {
-            when {
+            /*when {
                 branch 'main'
-            }
+            }*/
             steps {
                 echo 'Validation executee sur la branche main.'
             }
