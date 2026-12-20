@@ -112,6 +112,10 @@ class StudentServiceTest {
 
         @Test
         void shouldFindStudentByPartialName() {
+        studentService.addStudent(
+                new Student(1, "Alain Gounou", "alain@example.com", 16.5)
+        );
+
         List<Student> results = studentService.searchByName("alain");
 
         assertEquals(1, results.size());
@@ -120,6 +124,10 @@ class StudentServiceTest {
 
         @Test
         void shouldIgnoreCaseWhenSearching() {
+        studentService.addStudent(
+                new Student(1, "Alain Gounou", "alain@example.com", 16.5)
+        );
+
         List<Student> results = studentService.searchByName("GOUNOU");
 
         assertEquals(1, results.size());
