@@ -30,6 +30,13 @@ pipeline {
 
     stages {
 
+         stage('Checkout') {
+            steps {
+            echo 'Recuperation du code source...'
+            checkout scm
+            }
+        }
+
         stage('Build') {
             steps {
                 echo 'Nettoyage et compilation...'
