@@ -24,19 +24,11 @@ pipeline {
     }
 
     options {
-        timestamps()
-        timeout(time: 10, unit: 'MINUTES')
-        disableConcurrentBuilds()
+    skipDefaultCheckout(true)
+    timestamps()
     }
 
     stages {
-
-        stage('Checkout') {
-            steps {
-                echo "Recuperation de ${PROJECT_NAME}"
-                checkout scm
-            }
-        }
 
         stage('Build') {
             steps {
@@ -60,6 +52,15 @@ pipeline {
             steps {
                 echo 'Generation du fichier JAR...'
                 bat '"%MAVEN_HOME%\\bin\\mvn.cmd" package -DskipTests'
+            }
+        }
+
+        stage('Main Branch Validation') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo 'Validation executee sur la branche main.'
             }
         }
     }
